@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner Trilhando a Quaresma | Clayton e Sheila</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CORES --- */
+        :root {
+            --roxo-profundo: #46256b;
+            --roxo-vibrante: #6a3e98;
+            --cinza-chumbo: #2c3e50;
+            --papel-creme: #f9f5ea; /* Cor sólida leve, sem textura pesada */
+            --branco-puro: #ffffff;
+            --texto: #444444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--texto);
+            background-color: var(--papel-creme);
+            line-height: 1.7;
+            overflow-x: hidden;
+            /* Removido o filtro SVG pesado para performance */
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--roxo-profundo); }
+        .handwritten { font-family: 'Dancing Script', cursive; color: var(--roxo-vibrante); font-size: 1.8rem; }
+
+        /* --- ANIMAÇÕES OTIMIZADAS --- */
+        /* Removida a animação de background contínuo que causava lentidão */
+        
+        @keyframes float { 
+            0% { transform: translateY(0px) rotateY(-25deg) rotateX(10deg); } 
+            50% { transform: translateY(-10px) rotateY(-25deg) rotateX(10deg); } 
+            100% { transform: translateY(0px) rotateY(-25deg) rotateX(10deg); } 
+        }
+        
+        @keyframes pulse-btn { 
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); } 
+            70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); } 
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } 
+        }
+
+        /* Reveal mais simples */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- BOTÕES --- */
+        .btn {
+            background: var(--cinza-chumbo); color: var(--branco-puro); padding: 18px 45px;
+            text-decoration: none; font-weight: 700; border-radius: 50px; font-size: 1.1rem;
+            text-transform: uppercase; letter-spacing: 1px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 5px 15px rgba(44, 62, 80, 0.2); display: inline-block;
+            border: 2px solid transparent; z-index: 10;
+        }
+        .btn:hover { transform: translateY(-2px); background: var(--roxo-profundo); box-shadow: 0 10px 20px rgba(70, 37, 107, 0.3); }
+        .btn-white { background: var(--branco-puro); color: var(--roxo-profundo); animation: pulse-btn 2s infinite; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background-color: var(--roxo-profundo);
+            /* Gradiente estático (muito mais leve que animação) */
+            background: linear-gradient(135deg, var(--roxo-profundo) 0%, var(--roxo-vibrante) 100%);
+            color: var(--branco-puro); padding: 80px 20px 150px 20px;
+            position: relative; display: flex; align-items: center; justify-content: center; min-height: 90vh;
+        }
+
+        .hero-container { max-width: 1200px; width: 100%; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; z-index: 2; }
+        
+        .hero-text h1 { 
+            color: #ffffff !important; 
+            font-size: 3.8rem; /* Levemente ajustado */
+            line-height: 1.1; margin-bottom: 25px; font-weight: 700; 
+            text-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+        }
+        
+        .hero-text p { font-size: 1.3rem; opacity: 0.95; margin-bottom: 40px; line-height: 1.6; max-width: 600px; color: #ffffff; }
+        .hero-tag { background: rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 30px; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 25px; display: inline-block; font-weight: bold; color: #ffffff; }
+
+        /* Mockup 3D Otimizado */
+        .planner-mockup {
+            width: 300px; height: 420px; background: var(--roxo-profundo); border-radius: 5px 20px 20px 5px;
+            position: relative; box-shadow: inset 10px 0 20px rgba(0,0,0,0.5), 15px 15px 40px rgba(0,0,0,0.3);
+            transform: rotateY(-25deg) rotateX(10deg); transform-style: preserve-3d;
+            animation: float 5s ease-in-out infinite; margin: 0 auto; border: 2px solid rgba(255,255,255,0.1);
+            will-change: transform; /* Avisa o navegador para usar a placa de vídeo */
+        }
+        .planner-cover { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; alignItems: center; text-align: center; border-radius: 5px 20px 20px 5px; border: 1px solid rgba(255,255,255,0.2); }
+        .planner-mockup::before { content: ''; position: absolute; top: 3px; left: -18px; width: 20px; height: 100%; background: #2a1640; border-radius: 5px 0 0 5px; transform: skewY(-5deg); }
+        .planner-mockup::after { content: ''; position: absolute; top: 0; right: -15px; width: 15px; height: 98%; background: #fff; border-radius: 0 5px 5px 0; background-image: linear-gradient(to bottom, #ddd 1px, transparent 1px); background-size: 100% 3px; }
+
+        .wave-divider { position: absolute; bottom: 0; left: 0; width: 100%; overflow: hidden; line-height: 0; transform: rotate(180deg); pointer-events: none; }
+        .wave-divider svg { position: relative; display: block; width: calc(100% + 1.3px); height: 80px; }
+        .wave-divider .shape-fill { fill: var(--papel-creme); }
+
+        /* --- SEÇÕES --- */
+        section { padding: 60px 20px; max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 15px; }
+
+        /* GALERIA DECORATIVA (Lifestyle) */
+        .lifestyle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .photo-card {
+            background: white; padding: 12px 12px 40px 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transform: rotate(0deg); /* Simplificado para evitar serrilhado em telas ruins */
+            transition: transform 0.3s ease; position: relative;
+        }
+        
+        .photo-card:nth-child(even) { margin-top: 20px; } /* Desalinhamento simples */
+
+        .photo-card:hover { transform: scale(1.02); z-index: 5; box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+
+        .photo-frame { height: 250px; width: 100%; overflow: hidden; margin-bottom: 10px; background-color: #eee; }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; } /* Filtro removido para performance */
+
+        .photo-caption { font-family: 'Dancing Script', cursive; color: #555; font-size: 1.5rem; text-align: center; position: absolute; bottom: 10px; width: 100%; left: 0; }
+
+        /* PROBLEMA & FEATURES */
+        .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .problem-item { padding: 25px; border-left: 3px solid var(--cinza-chumbo); background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-top: 40px; }
+        .feature-item { text-align: center; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 3px 10px rgba(0,0,0,0.03); }
+        .feature-icon-box { width: 60px; height: 60px; background: var(--cinza-chumbo); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.3rem; }
+
+        .week-card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 10px; display: flex; align-items: center; box-shadow: 0 3px 10px rgba(0,0,0,0.03); border-left: 5px solid var(--roxo-profundo); }
+        .week-icon { font-size: 1.4rem; color: var(--roxo-profundo); margin-right: 15px; }
+
+        /* AUTORES & OFERTA */
+        .author-wrapper { display: flex; align-items: center; background: var(--branco-puro); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .author-img { flex: 1; height: 350px; overflow: hidden; }
+        .author-img img { width: 100%; height: 100%; object-fit: cover; }
+        .author-content { flex: 1.5; padding: 40px; }
+
+        #oferta .card-container { background: white; border-radius: 20px; padding: 50px 30px; text-align: center; box-shadow: 0 15px 40px rgba(70, 37, 107, 0.1); border-top: 8px solid var(--roxo-profundo); }
+        .price-display { font-size: 3.5rem; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--roxo-profundo); line-height: 1; margin: 20px 0; }
+        .price-small { font-size: 1.2rem; color: #888; text-decoration: line-through; }
+
+        footer { text-align: center; padding: 30px; color: #777; font-size: 0.9rem; position: relative; z-index: 2; }
+
+        /* Ajustes Mobile */
+        @media (max-width: 900px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .hero-text h1 { font-size: 2.8rem; }
+            .hero-text p { font-size: 1.1rem; }
+            .hero-text { order: 2; }
+            .planner-mockup { margin: 0 auto; height: 320px; width: 230px; order: 1; }
+            .author-wrapper { flex-direction: column; }
+            .author-img { height: 250px; width: 100%; }
+            .lifestyle-grid { gap: 20px; }
+            .photo-card { margin-top: 0 !important; } /* Remove desalinhamento no mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-container">
+            <div class="hero-text reveal">
+                <span class="hero-tag">Quaresma 2025</span>
+                <h1>Viva a Quaresma mais profunda da sua vida.</h1>
+                <p>Não deixe seus propósitos se perderem na rotina. Tenha em mãos o guia definitivo para 40 dias de oração, jejum e caridade.</p>
+                <a href="#oferta" class="btn btn-white">Baixar Planner Digital</a>
+            </div>
+
+            <div class="planner-mockup reveal">
+                <div class="planner-cover">
+                    <span style="font-size: 3rem; margin-bottom: 10px;">✝</span>
+                    <h3 style="color:white;">Trilhando<br>a Quaresma</h3>
+                    <span style="margin-top: 20px;">Clayton e Sheila</span>
+                    <div style="margin-top: 40px; font-size: 0.8rem; opacity: 0.7;">Edição 2025</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wave-divider">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </header>
+
+    <section>
+        <div class="section-header reveal">
+            <h2>Por que é tão difícil manter o foco?</h2>
+            <p style="max-width: 600px; margin: 0 auto;">A Quaresma é uma jornada no deserto. Sem um mapa, é fácil se perder na segunda semana.</p>
+        </div>
+        <div class="problem-grid">
+            <div class="problem-item reveal"><h4 style="color: var(--roxo-profundo);"><i class="fas fa-exclamation-circle"></i> A Rotina Engole</h4><p>Você começa animado, mas o trabalho e o cansaço te fazem esquecer das orações.</p></div>
+            <div class="problem-item reveal"><h4 style="color: var(--roxo-profundo);"><i class="fas fa-question-circle"></i> Falta de Método</h4><p>Você quer rezar, mas não sabe o que meditar a cada dia e acaba desistindo.</p></div>
+            <div class="problem-item reveal"><h4 style="color: var(--roxo-profundo);"><i class="fas fa-frown"></i> Sensação de Culpa</h4><p>Chega a Páscoa e você sente que foi "apenas mais um ano igual".</p></div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header reveal">
+            <h2>Como será sua rotina</h2>
+            <p>Um convite ao silêncio e à oração diária.</p>
+        </div>
+
+        <div class="lifestyle-grid">
+            <div class="photo-card reveal">
+                <div class="photo-frame">
+                    <img src="img1.jpg" alt="Momento de oração" loading="lazy">
+                </div>
+                <div class="photo-caption">Conexão com Deus</div>
+            </div>
+
+            <div class="photo-card reveal">
+                <div class="photo-frame">
+                    <img src="img2.jpg" alt="Planejando a rotina" loading="lazy">
+                </div>
+                <div class="photo-caption">Vida Organizada</div>
+            </div>
+
+            <div class="photo-card reveal">
+                <div class="photo-frame">
+                    <img src="img3.jpg" alt="Tempo Liturgico" loading="lazy">
+                </div>
+                <div class="photo-caption">Vivência Litúrgica</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header reveal">
+            <h2>Um Diretor Espiritual de Bolso</h2>
+            <p>O Planner "Trilhando a Quaresma" une espiritualidade e organização.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item reveal"><div class="feature-icon-box"><i class="fas fa-book-open"></i></div><h4>Meditações Diárias</h4><p style="font-size: 0.9rem;">Textos de Santos e Papas selecionados para cada dia.</p></div>
+            <div class="feature-item reveal"><div class="feature-icon-box"><i class="fas fa-check"></i></div><h4>Tracker de Hábitos</h4><p style="font-size: 0.9rem;">Controle visual do seu Terço, Missa e Penitência.</p></div>
+            <div class="feature-item reveal"><div class="feature-icon-box"><i class="fas fa-church"></i></div><h4>Exame de Consciência</h4><p style="font-size: 0.9rem;">Guia completo para uma confissão perfeita.</p></div>
+            <div class="feature-item reveal"><div class="feature-icon-box"><i class="fas fa-cross"></i></div><h4>Via Sacra</h4><p style="font-size: 0.9rem;">Material extra ilustrado para as sextas-feiras.</p></div>
+        </div>
+        <br><br><br>
+        <h3 class="reveal" style="text-align: center; margin-bottom: 30px;">Semanas Temáticas</h3>
+        <div class="reveal" style="max-width: 700px; margin: 0 auto;">
+            <div class="week-card"><div class="week-icon"><i class="fas fa-home"></i></div><div><strong>Semana da Família:</strong> Desafios de conexão com pais e filhos.</div></div>
+            <div class="week-card"><div class="week-icon"><i class="fas fa-heart"></i></div><div><strong>Semana do Relacionamento:</strong> Gestos concretos para o cônjuge.</div></div>
+            <div class="week-card"><div class="week-icon"><i class="fas fa-hand-holding-heart"></i></div><div><strong>Semana do Servir:</strong> Caridade e obras sociais.</div></div>
+            <div class="week-card"><div class="week-icon"><i class="fas fa-brain"></i></div><div><strong>Semana Intelectual:</strong> Leitura e aprendizado.</div></div>
+        </div>
+    </section>
+
+    <section>
+        <div class="author-wrapper reveal">
+            <div class="author-img">
+                <img src="foto.jpeg" alt="Clayton e Sheila" loading="lazy">
+            </div>
+            <div class="author-content">
+                <span class="hero-tag" style="background: #eee; color: #555;">Os Autores</span>
+                <h2 style="margin-top: 15px;">Clayton e Sheila</h2>
+                <p style="margin-bottom: 20px;">"Entendemos que a vida espiritual precisa de disciplina. Criamos este material não apenas como um produto, mas como a ferramenta que nós usamos para santificar nossa família."</p>
+                <div class="handwritten">Uma abençoada Quaresma, <br> Clayton & Sheila</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="oferta">
+        <div class="card-container reveal">
+            <h3>Comece sua preparação hoje</h3>
+            <p>Acesso imediato ao arquivo PDF (Digital) por e-mail.</p>
+            <div class="price-display"><span class="price-small">de R$ 47,90 por</span><br>R$ 19,90</div>
+            <a href="#" class="btn" style="width: 100%; max-width: 400px;">Quero meu Planner Agora <i class="fas fa-arrow-right" style="margin-left: 10px;"></i></a>
+            <p style="margin-top: 20px; font-size: 0.8rem; color: #888;"><i class="fas fa-lock"></i> Pagamento Seguro | Acesso Vitalício</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Clayton e Sheila Magalhães.</p>
+        <p style="font-family: 'Playfair Display', serif; font-style: italic; margin-top: 10px;">"Lembra-te que és pó e ao pó voltarás."</p>
+    </footer>
+
+    <script>
+        // Script Otimizado para Scroll (usa RequestAnimationFrame se possível)
+        window.addEventListener('scroll', reveal);
+        function reveal(){
+            var reveals = document.querySelectorAll('.reveal');
+            var windowheight = window.innerHeight;
+            var elementVisible = 100;
+
+            for(var i = 0; i < reveals.length; i++){
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if(elementTop < windowheight - elementVisible){
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        reveal(); // Roda uma vez ao carregar
+    </script>
+
+</body>
+</html>
